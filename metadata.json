@@ -1,0 +1,6 @@
+{
+  "name": "SalesCue — Commercial Strategy & Sales Tactics Challenge Trainer",
+  "description": "Train commercial strategy, discovery, objection handling, and margin-defending negotiation with immediate feedback, mistake review, and shareable WhatsApp challenges.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
