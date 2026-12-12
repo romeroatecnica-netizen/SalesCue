@@ -185,7 +185,7 @@ export const PACK_AR: UiTranslationPack = {
   },
   footer: {
     copyright: 'SalesCue · مدرب الاستراتيجية التجارية وتكتيكات المبيعات',
-    canonicalNote: 'النطاق الرسمي: https://salescue.bastelar.com',
+    canonicalNote: 'النطاق الرسمي: https://bastelar.com/g/salescue/',
   },
 };
 
@@ -374,7 +374,7 @@ export const PACK_HI: UiTranslationPack = {
   },
   footer: {
     copyright: 'SalesCue · वाणिज्यिक रणनीति और सेल्स टैक्टिक्स चैलेंज ट्रेनर',
-    canonicalNote: 'कैनोनिकल डोमेन: https://salescue.bastelar.com',
+    canonicalNote: 'कैनोनिकल डोमेन: https://bastelar.com/g/salescue/',
   },
 };
 
@@ -563,7 +563,7 @@ export const PACK_RU: UiTranslationPack = {
   },
   footer: {
     copyright: 'SalesCue · Тренажёр коммерческой стратегии и тактики продаж',
-    canonicalNote: 'Канонический домен: https://salescue.bastelar.com',
+    canonicalNote: 'Канонический домен: https://bastelar.com/g/salescue/',
   },
 };
 
@@ -752,7 +752,7 @@ export const PACK_ZH: UiTranslationPack = {
   },
   footer: {
     copyright: 'SalesCue · 商业战略与销售战术实战挑战训练器',
-    canonicalNote: '规范域名：https://salescue.bastelar.com',
+    canonicalNote: '规范域名：https://bastelar.com/g/salescue/',
   },
 };
 
@@ -941,6 +941,6 @@ export const PACK_JA: UiTranslationPack = {
   },
   footer: {
     copyright: 'SalesCue · 営業戦略・商談戦術チャレンジトレーナー',
-    canonicalNote: '正規ドメイン: https://salescue.bastelar.com',
+    canonicalNote: '正規ドメイン: https://bastelar.com/g/salescue/',
   },
 };

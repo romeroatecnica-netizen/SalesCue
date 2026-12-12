@@ -1,6 +1,6 @@
 import { LangCode } from '../types/salescue';
 
-export const CANONICAL_ORIGIN = 'https://salescue.bastelar.com';
+export const CANONICAL_ORIGIN = 'https://bastelar.com/g/salescue';
 
 export interface LanguageOption {
   code: LangCode;
@@ -129,8 +129,10 @@ export function syncHeadSeo(lang: LangCode, seoPack: SeoTextPack): void {
     '@graph': [
       {
         '@type': 'WebApplication',
+        '@id': `${canonicalUrl}#webapp`,
         name: 'SalesCue',
         url: canonicalUrl,
+        mainEntityOfPage: canonicalUrl,
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'All',
         inLanguage: lang,
@@ -143,8 +145,10 @@ export function syncHeadSeo(lang: LangCode, seoPack: SeoTextPack): void {
       },
       {
         '@type': 'HowTo',
+        '@id': `${canonicalUrl}#howto`,
         name: seoPack.howToName,
         url: canonicalUrl,
+        mainEntityOfPage: canonicalUrl,
         step: seoPack.howToSteps.map((text, idx) => ({
           '@type': 'HowToStep',
           position: idx + 1,
@@ -153,6 +157,9 @@ export function syncHeadSeo(lang: LangCode, seoPack: SeoTextPack): void {
       },
       {
         '@type': 'FAQPage',
+        '@id': `${canonicalUrl}#faq`,
+        url: canonicalUrl,
+        mainEntityOfPage: canonicalUrl,
         mainEntity: seoPack.faqItems.map((item) => ({
           '@type': 'Question',
           name: item.q,

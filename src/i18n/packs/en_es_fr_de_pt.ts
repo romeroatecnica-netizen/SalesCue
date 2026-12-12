@@ -208,7 +208,7 @@ export const PACK_EN: UiTranslationPack = {
   },
   footer: {
     copyright: 'SalesCue · Commercial Strategy & Sales Tactics Challenge Trainer',
-    canonicalNote: 'Canonical domain: https://salescue.bastelar.com',
+    canonicalNote: 'Canonical domain: https://bastelar.com/g/salescue/',
   },
 };
 
@@ -420,7 +420,7 @@ export const PACK_ES: UiTranslationPack = {
   },
   footer: {
     copyright: 'SalesCue · Entrenador de Estrategia Comercial y Tácticas de Ventas',
-    canonicalNote: 'Dominio canónico: https://salescue.bastelar.com',
+    canonicalNote: 'Dominio canónico: https://bastelar.com/g/salescue/',
   },
 };
 
@@ -609,7 +609,7 @@ export const PACK_FR: UiTranslationPack = {
   },
   footer: {
     copyright: 'SalesCue · Entraîneur Stratégie Commerciale & Tactiques de Vente',
-    canonicalNote: 'Domaine canonique : https://salescue.bastelar.com',
+    canonicalNote: 'Domaine canonique : https://bastelar.com/g/salescue/',
   },
 };
 
@@ -798,7 +798,7 @@ export const PACK_DE: UiTranslationPack = {
   },
   footer: {
     copyright: 'SalesCue · Trainer für Vertriebsstrategie & Verhandlungstaktik',
-    canonicalNote: 'Kanonische Domain: https://salescue.bastelar.com',
+    canonicalNote: 'Kanonische Domain: https://bastelar.com/g/salescue/',
   },
 };
 
@@ -987,6 +987,6 @@ export const PACK_PT: UiTranslationPack = {
   },
   footer: {
     copyright: 'SalesCue · Treinador de Estratégia Comercial e Táticas de Vendas',
-    canonicalNote: 'Domínio canônico: https://salescue.bastelar.com',
+    canonicalNote: 'Domínio canônico: https://bastelar.com/g/salescue/',
   },
 };
