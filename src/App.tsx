@@ -22,10 +22,14 @@ import {
   ScenarioId,
 } from './types/salescue';
 import {
+  CONTACT_EMAIL,
+  MAIN_CATALOG_URL,
+  PRIVACY_POLICY_URL,
   SUPPORTED_LANGUAGES,
   detectInitialLanguage,
   syncHeadSeo,
 } from './config/seo';
+import { getComplianceCopy } from './config/siteCompliance';
 import { getUiText } from './i18n';
 import { resolveScenario } from './data/scenariosI18n';
 import {
@@ -42,9 +46,11 @@ import {
 } from './utils/storage';
 import { SalesCueSvg } from './components/SalesCueSvg';
 import { SummaryView } from './components/SummaryView';
-import { AdSlot } from './components/AdSlot';
 import { AffiliateSection } from './components/AffiliateSection';
 import { EditorialSeoSection } from './components/EditorialSeoSection';
+import { RelatedToolsSection } from './components/RelatedToolsSection';
+import { TrustLegalSection } from './components/TrustLegalSection';
+import { ConditionalPrivacyBanner } from './components/ConditionalPrivacyBanner';
 import { DataModal } from './components/DataModal';
 
 type RoundPhase = 'playing' | 'summary';
@@ -106,6 +112,7 @@ export default function App() {
   const [dataModalOpen, setDataModalOpen] = useState<boolean>(false);
 
   const text = useMemo(() => getUiText(lang), [lang]);
+  const compliance = useMemo(() => getComplianceCopy(lang), [lang]);
 
   // Sync SEO metadata, canonical, hreflang, dir, and JSON-LD whenever language changes
   useEffect(() => {
@@ -195,12 +202,10 @@ export default function App() {
     setProgress((prev) => ({ ...prev, preferredLang: nextLang }));
     if (typeof window !== 'undefined') {
       const url = new URL(window.location.href);
-      if (nextLang === 'en') {
+      if (url.searchParams.has('lang')) {
         url.searchParams.delete('lang');
-      } else {
-        url.searchParams.set('lang', nextLang);
+        window.history.replaceState({}, '', url.pathname + url.search + url.hash);
       }
-      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
     }
   };
 
@@ -360,19 +365,30 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
-      {/* Strictly 3-Zone Single-Row Top Navigation Bar */}
+      {/* Single-Row Top Navigation Bar with Persistent Catalog Link on Desktop & Mobile */}
       <header className="no-print sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-[#E2E8F0]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-8">
-          {/* Zone 1: Single text element wordmark */}
-          <a
-            href="#trainer"
-            className="text-lg font-bold tracking-tight text-[#0F172A] font-display whitespace-nowrap shrink-0"
-          >
-            SalesCue
-          </a>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3 sm:gap-6">
+          {/* Zone 1: Brand + Real Back-to-Catalog Link visible on desktop and mobile */}
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+            <a
+              href={MAIN_CATALOG_URL}
+              className="text-xs sm:text-sm font-semibold text-[#1E40AF] hover:text-[#1E3A8A] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+            >
+              {compliance.headerCatalogLabel}
+            </a>
+            <span aria-hidden="true" className="text-[#CBD5E1] select-none">
+              /
+            </span>
+            <a
+              href="#trainer"
+              className="text-base sm:text-lg font-bold tracking-tight text-[#0F172A] font-display whitespace-nowrap shrink-0"
+            >
+              SalesCue
+            </a>
+          </div>
 
-          {/* Zone 2: 4 concise single-line text nav links */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#475569]">
+          {/* Zone 2: Concise single-line in-page navigation links */}
+          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#475569]">
             <a
               href="#trainer"
               className="hover:text-[#0F172A] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
@@ -386,20 +402,20 @@ export default function App() {
               {text.nav.guide}
             </a>
             <a
-              href="#resources"
+              href="#related-tools"
               className="hover:text-[#0F172A] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
-              {text.nav.resources}
+              {compliance.relatedHeading}
             </a>
             <a
-              href="#faq"
+              href="#about"
               className="hover:text-[#0F172A] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
-              {text.nav.faq}
+              {compliance.footerLinks.about}
             </a>
           </nav>
 
-          {/* Zone 3: Single primary selector (10-language switcher) */}
+          {/* Zone 3: 10-language switcher */}
           <div className="flex items-center shrink-0">
             <label htmlFor="lang-select" className="sr-only">
               {text.nav.languageLabel}
@@ -408,7 +424,7 @@ export default function App() {
               id="lang-select"
               value={lang}
               onChange={(e) => handleLanguageChange(e.target.value as LangCode)}
-              className="px-3 py-1.5 text-xs font-semibold text-[#0F172A] bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1E40AF] whitespace-nowrap shrink-0"
+              className="px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[#0F172A] bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1E40AF] whitespace-nowrap shrink-0"
             >
               {SUPPORTED_LANGUAGES.map((opt) => (
                 <option key={opt.code} value={opt.code}>
@@ -947,28 +963,78 @@ export default function App() {
           />
         )}
 
-        {/* Media.net Contextual Ad Slot #1 (Between Trainer and SEO Editorial / Affiliate Section) */}
-        <AdSlot slotId="salescue-mid-728x90" label="Sponsored" />
-
         {/* Contextual Amazon.es Affiliate Recommendations */}
         <AffiliateSection text={text.affiliates} />
 
-        {/* Practical SEO Editorial Guide & Interactive FAQ */}
+        {/* Practical SEO Editorial Guide, Examples & FAQ */}
         <EditorialSeoSection
           editorial={text.editorial}
+          editorialExtra={compliance.editorialExtra}
           faqItems={text.seo.faqItems}
           transparentNotice={text.hero.transparentNotice}
         />
 
-        {/* Media.net Contextual Ad Slot #2 (Bottom of Page) */}
-        <AdSlot slotId="salescue-bottom-728x90" label="Sponsored" />
+        {/* Related Tools in the bastelar.com global catalog */}
+        <RelatedToolsSection
+          heading={compliance.relatedHeading}
+          subtitle={compliance.relatedSubtitle}
+          openLabel={compliance.relatedOpenLabel}
+          tools={compliance.relatedTools}
+        />
+
+        {/* About bastelar.com, Privacy, Cookies/Local Storage, Legal Notice & Contact */}
+        <TrustLegalSection trust={compliance.trust} />
       </main>
 
-      {/* Quiet Executive Footer */}
+      {/* Quiet Executive Footer with 1-Click Legal & Catalog Links */}
       <footer className="no-print border-t border-[#E2E8F0] bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748B]">
-          <span>{text.footer.copyright}</span>
-          <span>{text.footer.canonicalNote}</span>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-4 text-xs text-[#64748B]">
+          <nav
+            aria-label="Footer legal and catalog links"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium text-[#334155]"
+          >
+            <a
+              href={MAIN_CATALOG_URL}
+              className="hover:text-[#1E40AF] hover:underline underline-offset-4 transition-colors whitespace-nowrap"
+            >
+              {compliance.footerLinks.catalog}
+            </a>
+            <a
+              href={PRIVACY_POLICY_URL}
+              className="hover:text-[#1E40AF] hover:underline underline-offset-4 transition-colors whitespace-nowrap"
+            >
+              {compliance.footerLinks.privacy}
+            </a>
+            <a
+              href="#cookies-storage"
+              className="hover:text-[#1E40AF] hover:underline underline-offset-4 transition-colors whitespace-nowrap"
+            >
+              {compliance.footerLinks.cookies}
+            </a>
+            <a
+              href="#legal-notice"
+              className="hover:text-[#1E40AF] hover:underline underline-offset-4 transition-colors whitespace-nowrap"
+            >
+              {compliance.footerLinks.legal}
+            </a>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="hover:text-[#1E40AF] hover:underline underline-offset-4 transition-colors whitespace-nowrap"
+            >
+              {compliance.footerLinks.contact}
+            </a>
+            <a
+              href="#about"
+              className="hover:text-[#1E40AF] hover:underline underline-offset-4 transition-colors whitespace-nowrap"
+            >
+              {compliance.footerLinks.about}
+            </a>
+          </nav>
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-3 border-t border-[#F1F5F9]">
+            <span>{text.footer.copyright}</span>
+            <span>{text.footer.canonicalNote}</span>
+          </div>
         </div>
       </footer>
 
@@ -989,6 +1055,9 @@ export default function App() {
         }
         onResetAll={() => setProgress({ ...DEFAULT_PROGRESS })}
       />
+
+      {/* Conditional Privacy Banner (never shown when no analytics / non-technical storage are active) */}
+      <ConditionalPrivacyBanner copy={compliance.banner} />
     </div>
   );
 }

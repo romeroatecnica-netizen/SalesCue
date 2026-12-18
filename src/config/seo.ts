@@ -1,5 +1,9 @@
 import { LangCode } from '../types/salescue';
 
+export const MAIN_CATALOG_URL = 'https://bastelar.com/';
+export const PRIVACY_POLICY_URL = 'https://bastelar.com/privacy/';
+export const CONTACT_EMAIL = 'contacto@bastelar.com';
+export const CANONICAL_URL = 'https://bastelar.com/g/salescue/';
 export const CANONICAL_ORIGIN = 'https://bastelar.com/g/salescue';
 
 export interface LanguageOption {
@@ -24,8 +28,12 @@ export const SUPPORTED_LANGUAGES: LanguageOption[] = [
 
 export const VALID_LANG_CODES = new Set<LangCode>(SUPPORTED_LANGUAGES.map((l) => l.code));
 
-export function getCanonicalUrl(lang: LangCode): string {
-  return lang === 'en' ? `${CANONICAL_ORIGIN}/` : `${CANONICAL_ORIGIN}/?lang=${lang}`;
+/**
+ * Always returns the exact clean canonical URL with https:// and trailing slash,
+ * without any query parameters.
+ */
+export function getCanonicalUrl(): string {
+  return CANONICAL_URL;
 }
 
 export function getLanguageDir(lang: LangCode): 'ltr' | 'rtl' {
@@ -33,13 +41,6 @@ export function getLanguageDir(lang: LangCode): 'ltr' | 'rtl' {
 }
 
 export function detectInitialLanguage(storedLang?: LangCode, challengeLang?: LangCode): LangCode {
-  if (typeof window !== 'undefined') {
-    const params = new URLSearchParams(window.location.search);
-    const paramLang = params.get('lang') as LangCode | null;
-    if (paramLang && VALID_LANG_CODES.has(paramLang)) {
-      return paramLang;
-    }
-  }
   if (storedLang && VALID_LANG_CODES.has(storedLang)) {
     return storedLang;
   }
@@ -66,7 +67,7 @@ export interface SeoTextPack {
 export function syncHeadSeo(lang: LangCode, seoPack: SeoTextPack): void {
   if (typeof document === 'undefined') return;
 
-  const canonicalUrl = getCanonicalUrl(lang);
+  const canonicalUrl = getCanonicalUrl();
   const dir = getLanguageDir(lang);
 
   document.documentElement.lang = lang;
@@ -98,9 +99,8 @@ export function syncHeadSeo(lang: LangCode, seoPack: SeoTextPack): void {
   }
   canonicalLink.href = canonicalUrl;
 
-  // Ensure all hreflang alternates point exclusively to CANONICAL_ORIGIN
+  // Keep all hreflang alternates fixed on the exact clean canonical URL without query parameters
   SUPPORTED_LANGUAGES.forEach(({ code }) => {
-    const href = getCanonicalUrl(code);
     let link = document.head.querySelector<HTMLLinkElement>(
       `link[rel="alternate"][hreflang="${code}"]`
     );
@@ -110,7 +110,7 @@ export function syncHeadSeo(lang: LangCode, seoPack: SeoTextPack): void {
       link.hreflang = code;
       document.head.appendChild(link);
     }
-    link.href = href;
+    link.href = canonicalUrl;
   });
 
   let xDefault = document.head.querySelector<HTMLLinkElement>(
@@ -122,7 +122,7 @@ export function syncHeadSeo(lang: LangCode, seoPack: SeoTextPack): void {
     xDefault.hreflang = 'x-default';
     document.head.appendChild(xDefault);
   }
-  xDefault.href = `${CANONICAL_ORIGIN}/`;
+  xDefault.href = canonicalUrl;
 
   const jsonLd = {
     '@context': 'https://schema.org',

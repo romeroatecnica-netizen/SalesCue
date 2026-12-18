@@ -8,7 +8,7 @@ import {
   ScenarioCore,
   ScenarioId,
 } from '../types/salescue';
-import { CANONICAL_ORIGIN, VALID_LANG_CODES } from '../config/seo';
+import { CANONICAL_URL, VALID_LANG_CODES } from '../config/seo';
 
 export const HINT_COST_POINTS = 25;
 
@@ -197,8 +197,7 @@ export function decodeChallenge(hashOrToken: string): ChallengePayload | null {
 
 export function buildChallengeShareUrl(payload: ChallengePayload): string {
   const token = encodeChallenge(payload);
-  const langQuery = payload.lang === 'en' ? '' : `?lang=${payload.lang}`;
-  return `${CANONICAL_ORIGIN}/${langQuery}#c=${token}`;
+  return `${CANONICAL_URL}#c=${token}`;
 }
 
 export function buildWhatsAppShareUrl(message: string): string {
